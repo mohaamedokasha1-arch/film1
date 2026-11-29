@@ -40,7 +40,7 @@ export interface HistoryInput {
 }
 
 export interface DataStore {
-  mode: "prisma" | "file";
+  mode: "prisma" | "file" | "d1";
   findUserByEmail(email: string): Promise<UserRecord | null>;
   findUserById(id: string): Promise<UserRecord | null>;
   createUser(input: NewUser): Promise<UserRecord>;
