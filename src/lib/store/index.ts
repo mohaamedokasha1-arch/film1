@@ -27,14 +27,9 @@ async function createStore(): Promise<DataStore> {
   } catch (error) {
     console.error("[farja] Could not start the D1 store, falling back.", error);
   }
-  if (isDatabaseConfigured()) {
-    try {
-      const { PrismaStore } = await import("./prisma-store");
-      return new PrismaStore();
-    } catch (error) {
-      console.error("[farja] Could not start the Prisma store, falling back to the file store.", error);
-    }
-  }
+  // Prisma is not bundled on the Cloudflare target: D1 is the production store
+  // and the file store is the local fallback. (prisma-store.ts stays in the repo
+  // for deployments that bring their own PostgreSQL.)
   const { FileStore } = await import("./file-store");
   return new FileStore();
 }
@@ -676,4 +671,4 @@ async function getD1Binding(): Promise<D1Database | null> {
   } catch {
     return null;
   }
-  }
+}
