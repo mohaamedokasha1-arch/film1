@@ -92,6 +92,6 @@ export function plural(locale: string, count: number, one: string, many: string)
 
 export function absoluteUrl(path: string) {
   if (path.startsWith("http")) return path;
-  const base = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "https://farja.app";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "https://farja.mohaamedokasha1.workers.dev";
   return `${base.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
 }
