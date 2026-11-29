@@ -12,6 +12,14 @@ import "../globals.css";
 
 const themeScript = `try{var t=localStorage.getItem('farja-theme');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}}catch(e){}`;
 
+// Adsterra units for the workers.dev domain. Scripts are written straight into the
+// server-rendered HTML (popunder in <head>, native banner in <body>, social bar last).
+const ADSTERRA_POPUNDER = "https://aarems.org/1/a469b47f2b7dfceca76cc007aee4acda";
+const ADSTERRA_NATIVE = "https://bancadeltempoidea.org/21/d88ee90271a621ef60449363616cd046";
+const ADSTERRA_NATIVE_ID = "container-d88ee90271a621ef60449363616cd046";
+const ADSTERRA_SOCIAL = "https://bancadeltempoidea.org/14/c7faa75e6148d5250797f7e87c37d716";
+const adsterraNativeLoader = `(function(){var c=document.currentScript;var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.setAttribute('fetchpriority','high');s.src=${JSON.stringify(ADSTERRA_NATIVE)};c.parentNode.insertBefore(s,c);})();`;
+
 // The header renders the signed-in user on every page, so locale routes are
 // rendered per-request. TMDB responses stay cached for 6 hours via fetch().
 export const dynamic = "force-dynamic";
@@ -95,6 +103,7 @@ export default async function LocaleLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta name="theme-color" content={siteConfig.theme.background} />
+        <script data-cfasync="false" src={ADSTERRA_POPUNDER}></script>
       </head>
       <body className="min-h-screen bg-bg font-sans text-fg antialiased">
         <NextIntlClientProvider messages={messages}>
@@ -108,6 +117,9 @@ export default async function LocaleLayout({
           <main id="main">{children}</main>
           <SiteFooter locale={locale} />
         </NextIntlClientProvider>
+        <div id={ADSTERRA_NATIVE_ID} className="mx-auto my-6 w-full max-w-5xl px-4"></div>
+        <script dangerouslySetInnerHTML={{ __html: adsterraNativeLoader }} />
+        <script data-cfasync="false" src={ADSTERRA_SOCIAL}></script>
       </body>
     </html>
   );
