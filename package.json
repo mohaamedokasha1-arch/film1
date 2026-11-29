@@ -5,7 +5,7 @@
   "description": "Farja — Egyptian cinematic streaming platform built with Next.js 15, Prisma and TMDB",
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && node scripts/prepare-db.mjs && next build",
+    "build": "node scripts/prepare-db.mjs && next build",
     "start": "next start",
     "postinstall": "node scripts/postinstall.mjs",
     "catalog:build": "python3 scripts/build_catalog.py --movies ./datasets/movies_metadata.csv --tv ./datasets/TMDB_tv_dataset_v3.csv --credits ./datasets/tmdb_5000_credits.csv"
