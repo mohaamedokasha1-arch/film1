@@ -16,7 +16,19 @@ export function isDatabaseConfigured() {
   return Boolean((process.env.DATABASE_URL || "").trim());
 }
 
+export async function isD1Configured() {
+  const { getD1Binding } = await import("./d1-store");
+  return Boolean(await getD1Binding());
+}
+
 async function createStore(): Promise<DataStore> {
+  try {
+    const { D1Store, getD1Binding } = await import("./d1-store");
+    const d1 = await getD1Binding();
+    if (d1) return new D1Store(d1);
+  } catch (error) {
+    console.error("[farja] Could not start the D1 store, falling back.", error);
+  }
   if (isDatabaseConfigured()) {
     try {
       const { PrismaStore } = await import("./prisma-store");
@@ -95,7 +107,8 @@ export async function getAdminOverview(): Promise<{ stats: AdminStats; users: Pu
 }
 
 export function databaseLabel() {
-  return isDatabaseConfigured() ? "PostgreSQL" : "local-file";
+  if (isDatabaseConfigured()) return "PostgreSQL";
+  return "local-file";
 }
 
 export function dataDir() {
