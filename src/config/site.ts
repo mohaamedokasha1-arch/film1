@@ -13,7 +13,7 @@ export const siteConfig = {
     ar: "منصة بث مصرية للأفلام والمسلسلات: أكثر من سيرفر تشغيل، مفضلة وسجل مشاهدة، وواجهة عربية وإنجليزية بالكامل.",
     en: "An Egyptian streaming platform for films and series: multiple servers, watchlist and history, with a fully bilingual Arabic/English interface.",
   },
-  url: process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "https://farja.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || "https://farja.mohaamedokasha1.workers.dev",
   email: "hello@farja.app",
   /**
    * Search-engine ownership proof. Rendered as
